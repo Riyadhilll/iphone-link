@@ -3334,7 +3334,7 @@ mod tests {
         let max_fps = disp.get("maxFPS").and_then(|v| v.as_unsigned_integer()).unwrap();
         let overscanned = disp.get("overscanned").and_then(|v| v.as_boolean()).unwrap();
 
-        assert!(wp >= 2160 && hp >= 2160, "Expected HD+ portrait-ready >= 2160x2160, got {wp}x{hp}");
+        assert_eq!((wp, hp), (1440, 1440), "Expected low-latency 1440x1440 box, got {wp}x{hp}");
         assert_eq!((w, h), (wp, hp));
         assert_eq!(max_fps, 60);
         assert!(!overscanned);
@@ -3648,8 +3648,8 @@ mod tests {
     }
 
     #[test]
-    fn test_tahap259_airplay_display_sweetspot_2160_and_live_idr_fast_forward() {
-        // 1. Verify GET /info advertises exact sweet-spot HD+ Retina 2160x2160 @ 60fps, hevc=false, bit42=0
+    fn test_tahap259_airplay_display_low_latency_1440_and_live_idr_fast_forward() {
+        // 1. Verify GET /info advertises the low-latency 1440x1440 box @ 60fps, hevc=false, bit42=0
         let id = AirPlayIdentity::from_seed_and_mac([0x59u8; 32], "02:AA:BB:CC:DD:61".into());
         let receiver = info::ReceiverInfo {
             id: &id,
@@ -3668,8 +3668,8 @@ mod tests {
             .and_then(|a| a.first())
             .and_then(|v| v.as_dictionary())
             .expect("displays[0]");
-        assert_eq!(disp0.get("widthPixels").and_then(|v| v.as_unsigned_integer()), Some(2160));
-        assert_eq!(disp0.get("heightPixels").and_then(|v| v.as_unsigned_integer()), Some(2160));
+        assert_eq!(disp0.get("widthPixels").and_then(|v| v.as_unsigned_integer()), Some(1440));
+        assert_eq!(disp0.get("heightPixels").and_then(|v| v.as_unsigned_integer()), Some(1440));
         assert_eq!(disp0.get("maxFPS").and_then(|v| v.as_unsigned_integer()), Some(60));
         assert_eq!(disp0.get("overscanned").and_then(|v| v.as_boolean()), Some(false));
 

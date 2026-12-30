@@ -9,11 +9,10 @@ pub const DEFAULT_PORT: u16 = 7100;
 pub const MODEL: &str = "AppleTV3,2";
 pub const SOURCE_VERSION: &str = "220.68";
 pub const PI: &str = "2e388006-13ba-4041-9a67-25dd4a43d536";
-/// Advertised H.264 sweet-spot HD+ Retina display dimensions (`2160 x 2160` @ 60 fps):
-/// - Portrait (`9:19.5` modern iPhone): `~994 x 2160` (`2.15 MP`, 4x sharper than `498 x 1080`,
-///   while cutting ~29% Wi-Fi encode/TCP/WebCodecs pixel load vs `2560 x 2560` for ultra-low latency!)
-/// - Landscape (`19.5:9`): `~2160 x 994` (`2.15 MP` crisp 60 fps)
-pub const DISPLAY_SIZE: (u32, u32) = (2160, 2160);
+/// Advertised H.264 display box (`1440 x 1440` @ 60 fps). iOS fits the mirrored screen inside it:
+/// - iPhone (`19.5:9`): `~664 x 1440` (`0.96 MP`)
+/// - iPad (`4:3`): `~1080 x 1440` (`1.56 MP` vs `3.50 MP` at `2160`, to cut video lag)
+pub const DISPLAY_SIZE: (u32, u32) = (1440, 1440);
 
 /// Apple TV 3 AirPlay feature mask; bit 42 (`0x400` in hi) enables HEVC (`false` -> `0` forces H.264).
 pub fn feature_bits(hevc: bool) -> (u32, u32) {
