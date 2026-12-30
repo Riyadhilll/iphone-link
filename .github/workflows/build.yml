@@ -1,0 +1,32 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [airplay-low-latency]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: rust-v4
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the AirPlay picture size
+        run: cargo test --locked -p iphone-link-apple --lib -- airplay_info_advertises airplay_display_low_latency
+      - name: Build
+        run: cargo build --release --locked -p iphone-link-desktop
+      # The app loads both DLLs from its own folder.
+      - run: Copy-Item bins\playfair.dll, bins\zlaac.dll target\release\
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iPhone-Link-low-latency
+          if-no-files-found: error
+          path: |
+            rust-v4/target/release/iphone-link-v4.exe
+            rust-v4/target/release/playfair.dll
+            rust-v4/target/release/zlaac.dll
